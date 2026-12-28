@@ -7,40 +7,51 @@ A full-stack Laravel web application for publishing job vacancies, discovering o
 - Browse paginated job listings and detailed vacancy pages
 - Search vacancies by keywords and location
 - Register, sign in, and manage a personal profile with an avatar
-- Publish, edit, and delete job listings with company information, salary, job type, remote-work status, requirements, and benefits
+- Publish, edit, and delete job listings
+- Manage company information, salary, job type, remote-work status, requirements, and benefits
 - Bookmark vacancies and manage saved jobs
 - Submit applications with contact details, a message, and a PDF resume
-- Send an email notification to the job poster after an application is submitted
+- Send email notifications after job applications are submitted
 - Manage personal job listings through a dashboard
-- Enforce listing ownership for update and delete operations through a Laravel policy
+- Enforce listing ownership for update and delete operations through Laravel policies
 
-## Technology stack
+## Technology Stack
 
 | Layer | Technology |
 | --- | --- |
 | Backend | PHP 8.2+, Laravel 12 |
 | Frontend | Blade, Tailwind CSS, Vite |
-| Database | SQLite (default), Laravel Eloquent ORM |
+| Database | PostgreSQL |
+| Database Management | pgAdmin |
+| ORM | Laravel Eloquent |
 | Authentication | Laravel sessions and authorization policies |
 | Notifications | Laravel Mail |
-| File storage | Laravel filesystem |
+| File Storage | Laravel Filesystem |
 
-## Project structure
+## Project Structure
 
 ```text
-app/Http/Controllers/    Job, application, bookmark and account workflows
+app/Http/Controllers/    Application workflows
 app/Models/              User, Job and Applicant models
 app/Policies/            Job ownership authorization
 database/migrations/     Relational database schema
 database/seeders/        Sample jobs and users
-resources/views/         Blade pages, components and email template
+resources/views/         Blade pages and components
 routes/web.php           Web routes
 tests/                   Test scaffold
 ```
 
-## Getting started
+## Getting Started
 
-**Prerequisites:** PHP 8.2 or later, Composer, Node.js, and npm.
+### Prerequisites
+
+- PHP 8.2+
+- Composer
+- Node.js and npm
+- PostgreSQL
+- pgAdmin (optional)
+
+### 1. Installation
 
 ```bash
 git clone https://github.com/tanule7/job-listing.git
@@ -50,24 +61,75 @@ composer install
 npm install
 cp .env.example .env
 php artisan key:generate
-
-touch database/database.sqlite
-php artisan migrate
-php artisan storage:link
-npm run build
-php artisan serve
 ```
 
-Open http://localhost:8000. The example environment uses SQLite. To populate the platform with sample records, review the demo seeders and run:
+### 2. Database Configuration
+
+Start your PostgreSQL server and create a database
+named `job_listing`.
+
+Configure your `.env` file:
+
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=job_listing
+DB_USERNAME=postgres
+DB_PASSWORD=your_password
+```
+
+Run the database migrations:
+
+```bash
+php artisan migrate
+```
+
+Optionally, populate the database with sample records:
 
 ```bash
 php artisan db:seed
 ```
 
-By default, mail is written to application logs. Configure a mail transport in your local `.env` to send real email notifications. Do not commit credentials.
+### 3. Run the Application
 
-## Engineering notes
+```bash
+php artisan storage:link
+npm run build
+php artisan serve
+```
 
-The project demonstrates MVC architecture, CRUD operations, relational database modeling, authentication and authorization, search and pagination, file uploads, and email integration.
+Open http://localhost:8000 in your browser.
 
-This is a portfolio project. Before deploying for real applicants, résumé files should be moved to private storage with access-controlled downloads, authorization coverage should be reviewed, and automated workflow tests should be expanded.
+For frontend development with live updates, run:
+
+```bash
+npm run dev
+```
+
+## Email Configuration
+
+By default, email notifications are written to application
+logs. Configure an appropriate mail transport in your
+local `.env` file to enable real email delivery.
+
+Never commit database or email credentials.
+
+## Engineering Highlights
+
+- Model-View-Controller (MVC) architecture
+- Object-relational mapping with Eloquent
+- Relational database design using PostgreSQL
+- CRUD operations
+- Session-based authentication
+- Policy-based authorization
+- Search and pagination
+- File upload and storage management
+- Email notification integration
+
+## Future Improvements
+
+- Private resume storage with access-controlled downloads
+- Extended authorization coverage
+- Comprehensive automated tests
+- Production deployment configuration
