@@ -1,61 +1,73 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Job Listing Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A full-stack Laravel web application for publishing job vacancies, discovering opportunities, and submitting job applications. The platform combines job management, search, bookmarking, and applicant workflows in a single web interface.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Browse paginated job listings and detailed vacancy pages
+- Search vacancies by keywords and location
+- Register, sign in, and manage a personal profile with an avatar
+- Publish, edit, and delete job listings with company information, salary, job type, remote-work status, requirements, and benefits
+- Bookmark vacancies and manage saved jobs
+- Submit applications with contact details, a message, and a PDF resume
+- Send an email notification to the job poster after an application is submitted
+- Manage personal job listings through a dashboard
+- Enforce listing ownership for update and delete operations through a Laravel policy
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Technology stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Layer | Technology |
+| --- | --- |
+| Backend | PHP 8.2+, Laravel 12 |
+| Frontend | Blade, Tailwind CSS, Vite |
+| Database | SQLite (default), Laravel Eloquent ORM |
+| Authentication | Laravel sessions and authorization policies |
+| Notifications | Laravel Mail |
+| File storage | Laravel filesystem |
 
-## Learning Laravel
+## Project structure
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+```text
+app/Http/Controllers/    Job, application, bookmark and account workflows
+app/Models/              User, Job and Applicant models
+app/Policies/            Job ownership authorization
+database/migrations/     Relational database schema
+database/seeders/        Sample jobs and users
+resources/views/         Blade pages, components and email template
+routes/web.php           Web routes
+tests/                   Test scaffold
+```
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Getting started
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Prerequisites:** PHP 8.2 or later, Composer, Node.js, and npm.
 
-## Laravel Sponsors
+```bash
+git clone https://github.com/tanule7/job-listing.git
+cd job-listing
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
 
-### Premium Partners
+touch database/database.sqlite
+php artisan migrate
+php artisan storage:link
+npm run build
+php artisan serve
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Open http://localhost:8000. The example environment uses SQLite. To populate the platform with sample records, review the demo seeders and run:
 
-## Contributing
+```bash
+php artisan db:seed
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+By default, mail is written to application logs. Configure a mail transport in your local `.env` to send real email notifications. Do not commit credentials.
 
-## Code of Conduct
+## Engineering notes
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+The project demonstrates MVC architecture, CRUD operations, relational database modeling, authentication and authorization, search and pagination, file uploads, and email integration.
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This is a portfolio project. Before deploying for real applicants, résumé files should be moved to private storage with access-controlled downloads, authorization coverage should be reviewed, and automated workflow tests should be expanded.
